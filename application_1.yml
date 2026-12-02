@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: ecommerce-backend
+
+management:
+  endpoints:
+    web:
+      exposure:
+        # Chỉ mở đúng các endpoint cần thiết (whitelist)
+        include: health,info,prometheus
+        # Chặn tường minh các endpoint nguy hiểm (exclude luôn thắng include)
+        exclude: shutdown,env,heapdump,threaddump,configprops,beans,mappings,loggers
+
+  endpoint:
+    health:
+      show-details: never        # không lộ thông tin DB, disk... ra ngoài
+    shutdown:
+      enabled: false             # tắt hẳn khả năng tắt app qua HTTP (mặc định đã false)
+                                 # Spring Boot 3.4+: dùng "access: none" thay cho "enabled: false"
+    env:
+      enabled: false             # tắt hẳn endpoint lộ biến môi trường / mật khẩu
+    prometheus:
+      enabled: true
+
+  # Gắn nhãn chung cho mọi metric, để lọc trên Prometheus/Grafana
+  metrics:
+    tags:
+      application: ${spring.application.name}
